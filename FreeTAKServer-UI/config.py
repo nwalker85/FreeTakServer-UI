@@ -60,6 +60,11 @@ class Config(object):
     # webmap protocol
     WEBMAPPROTOCOL = environ.get('FTS_MAP_PROTO', config_yaml.get('FTS_MAP_PROTO', 'http'))
 
+    # Fully-qualified browser-visible map URL. When set, this overrides
+    # FTS_MAP_PROTO/IP/PORT and prevents HTTPS deployments from embedding an
+    # internal http://host:port/tak-map iframe.
+    WEBMAPURL = environ.get('FTS_MAP_PUBLIC_URL', config_yaml.get('FTS_MAP_PUBLIC_URL', ''))
+
     # this port will be used to listen
     APPPort = int(environ.get('FTS_UI_PORT', config_yaml.get('FTS_UI_PORT', 5000)))
 

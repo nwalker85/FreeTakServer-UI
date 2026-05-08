@@ -17,6 +17,7 @@ services:
       FTS_MAP_EXPOSED_IP: 'free-tak-server-ui'
       FTS_MAP_PORT: 8000
       FTS_MAP_PROTO: 'http'
+      FTS_MAP_PUBLIC_URL: 'https://fts.hrafngrima.com/tak-map'
       FTS_UI_PORT: 5000
       FTS_UI_WSKEY: 'YourWebsocketKey'
       FTS_API_KEY: 'Bearer token'

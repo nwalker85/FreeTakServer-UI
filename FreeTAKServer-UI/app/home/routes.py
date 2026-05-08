@@ -134,10 +134,13 @@ def aboutApi():
 @blueprint.route('/webmap')
 @login_required
 def webmapApi():
+    webmap_url = app.config.get('WEBMAPURL')
+    if not webmap_url:
+        webmap_url = f"{app.config['WEBMAPPROTOCOL']}://{app.config['WEBMAPIP']}:{app.config['WEBMAPPORT']}/tak-map"
     return render_template('webmap.html', segment="webmap", uiversion=app.config['UIVERSION'],
     websocketkey=app.config['WEBSOCKETKEY'], apikey=app.config['APIKEY'],
     ip=app.config['IP'], protocol=app.config['PROTOCOL'], port=app.config['PORT'],
-    webmapip=app.config['WEBMAPIP'], webmapport=app.config['WEBMAPPORT'], webmapprotocol=app.config['WEBMAPPROTOCOL'])
+    webmap_url=webmap_url)
 
 @blueprint.route('/page-user', methods=['GET', 'POST'])
 @login_required
@@ -181,5 +184,4 @@ def route_template(template):
     
     except:
         return render_template('page-500.html'), 500
-
 
