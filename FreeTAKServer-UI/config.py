@@ -70,6 +70,35 @@ class Config(object):
     # generate a new system user and then set it.
     APIKEY = environ.get('FTS_API_KEY', config_yaml.get('FTS_API_KEY', 'Bearer token'))
 
+    # ------------------------------------------------------------------
+    # OIDC / OAuth2 single sign-on (optional).
+    # When OIDC_ISSUER is unset the UI behaves exactly as before: local
+    # username/password against FTS /AuthenticateUser. When set, the
+    # /oidc/login and /oidc/callback routes are enabled and a "Sign in
+    # with SSO" button is rendered on the login page.
+    # ------------------------------------------------------------------
+    OIDC_ISSUER = environ.get(
+        'FTS_UI_OIDC_ISSUER',
+        config_yaml.get('FTS_UI_OIDC_ISSUER', None))
+    OIDC_CLIENT_ID = environ.get(
+        'FTS_UI_OIDC_CLIENT_ID',
+        config_yaml.get('FTS_UI_OIDC_CLIENT_ID', None))
+    OIDC_CLIENT_SECRET = environ.get(
+        'FTS_UI_OIDC_CLIENT_SECRET',
+        config_yaml.get('FTS_UI_OIDC_CLIENT_SECRET', None))
+    OIDC_REDIRECT_URI = environ.get(
+        'FTS_UI_OIDC_REDIRECT_URI',
+        config_yaml.get('FTS_UI_OIDC_REDIRECT_URI', None))
+    OIDC_SCOPES = environ.get(
+        'FTS_UI_OIDC_SCOPES',
+        config_yaml.get('FTS_UI_OIDC_SCOPES', 'openid profile email'))
+    OIDC_USERNAME_CLAIM = environ.get(
+        'FTS_UI_OIDC_USERNAME_CLAIM',
+        config_yaml.get('FTS_UI_OIDC_USERNAME_CLAIM', 'preferred_username'))
+    OIDC_ONLY = str(environ.get(
+        'FTS_UI_OIDC_ONLY',
+        config_yaml.get('FTS_UI_OIDC_ONLY', 'false'))).lower() in ('1', 'true', 'yes')
+
     # For 'in memory' database, please use:
     # SQLALCHEMY_DATABASE_URI = 'sqlite:///:memory:'
 

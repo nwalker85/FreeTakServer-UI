@@ -101,3 +101,10 @@ def not_found_error(error):
 @blueprint.errorhandler(500)
 def internal_error(error):
     return render_template('errors/500.html'), 500
+
+
+# Register optional OIDC routes. Importing this module runs its
+# @blueprint.route decorators so the routes are attached before the
+# blueprint is registered with the Flask app. The actual Authlib client
+# is only initialised in app/__init__.py if FTS_UI_OIDC_ISSUER is set.
+import app.base.oidc  # noqa: E402, F401
