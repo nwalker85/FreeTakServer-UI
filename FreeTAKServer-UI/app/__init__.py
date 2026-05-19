@@ -104,4 +104,9 @@ def create_app(config, selenium=False):
     configure_database(app)
     configure_logs(app)
     apply_themes(app)
+
+    # Optional OIDC SSO. No-op unless FTS_UI_OIDC_ISSUER is configured.
+    from app.base.oidc import init_oidc
+    init_oidc(app)
+
     return app

@@ -11,9 +11,12 @@
           <div class="col-md-8">
             <div class="card">
 
+              {% set oidc_enabled = config.get('OIDC_ISSUER') and config.get('OIDC_CLIENT_ID') %}
+              {% set oidc_only = oidc_enabled and config.get('OIDC_ONLY') %}
+
               <form role="form" method="post" action="">
-              
-                {{ form.hidden_tag() }} 
+
+                {{ form.hidden_tag() }}
 
                 <div class="card-header">
                   <h3 class="title" style="color: #278aed;">[LOGIN]</h3>
@@ -21,16 +24,19 @@
                   <h6 class="card-category">
                       {% if msg %}
                         <span class="text-danger">{{ msg | safe }}</span>
+                      {% elif request.args.get('msg') %}
+                        <span class="text-danger">{{ request.args.get('msg') }}</span>
                       {% else %}
                       <span style="font-size: 14px;">
                         Welcome to FTS administration, please insert your credentials
                       </span>
-                      {% endif %}  
+                      {% endif %}
                   </h6>
                 </div>
 
                 <div class="card-body">
 
+                    {% if not oidc_only %}
                     <div class="row">
 
                       <div class="col-md-3 px-md-1" >
@@ -51,11 +57,19 @@
                       </div>
 
                     </div>
-                    
+                    {% endif %}
+
                 </div>
                 <div class="card-footer">
+                  {% if not oidc_only %}
                   <button type="submit" name="login" class="btn btn-primary">Login</button>
                   &nbsp; &nbsp;
+                  {% endif %}
+                  {% if oidc_enabled %}
+                  <a href="{{ url_for('base_blueprint.oidc_login') }}" class="btn btn-info">
+                    Sign in with SSO
+                  </a>
+                  {% endif %}
                 </div>
 
               </form>
